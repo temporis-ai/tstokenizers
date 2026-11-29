@@ -1,6 +1,6 @@
 '''
-python slice_tokenizer.py \
-  --model_path=path \
+python -m tstokenizers.slice_tokenizer \
+  --tokenizer_path=path \
   --output_path=path \
   --new_vocab_size=size
 '''
@@ -10,8 +10,8 @@ from transformers import AutoTokenizer
 import argparse
 import json
 
-def slice_tokenizer(model_path, output_path, new_vocab_size):
-    tokenizer = AutoTokenizer.from_pretrained(model_path)
+def slice_tokenizer(tokenizer_path, output_path, new_vocab_size):
+    tokenizer = AutoTokenizer.from_pretrained(tokenizer_path)
     old_vocab_size = tokenizer.vocab_size
     assert new_vocab_size < old_vocab_size, 'New_vocab_size must be less than old_vocab_size'
     model_state = json.loads(tokenizer.backend_tokenizer.model.__getstate__())
@@ -23,7 +23,7 @@ def slice_tokenizer(model_path, output_path, new_vocab_size):
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        '--model_path',
+        '--tokenizer_path',
         type=str,
     )
     parser.add_argument(
@@ -38,7 +38,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    slice_tokenizer(args.model_path, args.output_path, args.new_vocab_size)
+    slice_tokenizer(args.tokenizer_path, args.output_path, args.new_vocab_size)
 
 if __name__ == '__main__':
     main()
