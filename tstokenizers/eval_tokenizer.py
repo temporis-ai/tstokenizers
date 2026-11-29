@@ -20,7 +20,7 @@ def eval_tokenizer(tokenizer_path, dataset_path, num_proc):
         return example
 
     dataset = load_from_disk(dataset_path)
-    dataset = dataset.map(add_lengths, num_proc=num_proc)
+    dataset = dataset.map(add_lengths, remove_columns=dataset.column_names, num_proc=num_proc)
     return sum(dataset['num_tokens']) / sum(dataset['num_chars'])
 
 def parse_args():
