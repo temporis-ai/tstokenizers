@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tstokenizers"
-version = "0.2.1"
+version = "0.2.2"
 description = "Time series tokenizer for autoregressive modeling"
 readme = "README.md"
 license = "Apache-2.0"
@@ -17,3 +17,4 @@ Repository = "https://github.com/temporis-ai/tstokenizers"
 [project.scripts]
 tstokenizers-train = "tstokenizers.train_tokenizer:main"
 tstokenizers-slice = "tstokenizers.slice_tokenizer:main"
+tstokenizers-eval = "tstokenizers.eval_tokenizer:main"
