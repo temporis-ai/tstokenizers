@@ -15,9 +15,7 @@ def eval_tokenizer(tokenizer_path, dataset_path, num_proc):
     def add_lengths(example):
         text = example['text']
         token_ids = processor.encode(text, len(text))
-        example['num_chars'] = len(text)
-        example['num_tokens'] = len(token_ids) - 1 # Exclude BOS token
-        return example
+        return {'num_chars': len(text), 'num_tokens': len(token_ids) - 1} # Exclude BOS token
 
     dataset = load_from_disk(dataset_path)
     dataset = dataset.map(add_lengths, remove_columns=dataset.column_names, num_proc=num_proc)
