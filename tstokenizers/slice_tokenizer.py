@@ -1,8 +1,8 @@
 '''
 python -m tstokenizers.slice_tokenizer \
-  --tokenizer_path=path \
-  --output_path=path \
-  --new_vocab_size=size
+  --tokenizer-path=path \
+  --output-path=path \
+  --new-vocab-size=size
 '''
 
 from tokenizers import models
@@ -23,15 +23,15 @@ def slice_tokenizer(tokenizer_path, output_path, new_vocab_size):
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        '--tokenizer_path',
+        '--tokenizer-path',
         type=str,
     )
     parser.add_argument(
-        '--output_path',
+        '--output-path',
         type=str,
     )
     parser.add_argument(
-        '--new_vocab_size',
+        '--new-vocab-size',
         type=int,
     )
     return parser.parse_args()
