@@ -16,3 +16,4 @@ Repository = "https://github.com/temporis-ai/tstokenizers"
 
 [project.scripts]
 tstokenizers-train = "tstokenizers.train_tokenizer:main"
+tstokenizers-slice = "tstokenizers.slice_tokenizer:main"
