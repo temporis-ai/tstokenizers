@@ -9,7 +9,6 @@ python -m tstokenizers.train_tokenizer \
 from datasets import load_from_disk
 from tokenizers import Tokenizer, decoders, models, trainers
 from transformers import PreTrainedTokenizerFast
-from tstokenizers.codebook import ALPHABET
 import argparse
 
 def train_tokenizer(dataset_path, output_path, vocab_size, add_evt_token=False):
@@ -21,19 +20,18 @@ def train_tokenizer(dataset_path, output_path, vocab_size, add_evt_token=False):
     tokenizer = Tokenizer(models.BPE())
     trainer = trainers.BpeTrainer(
         vocab_size=vocab_size,
-        initial_alphabet=ALPHABET,
-        special_tokens=['[PAD]', '[BOS]'],
+        special_tokens=['«PAD»', '«BOS»'],
     )
     tokenizer.train_from_iterator(iterator(), trainer, len(dataset))
     tokenizer.decoder = decoders.Fuse()
     tokenizer = PreTrainedTokenizerFast(
         tokenizer_object=tokenizer,
-        pad_token='[PAD]',
-        bos_token='[BOS]',
+        pad_token='«PAD»',
+        bos_token='«BOS»',
         clean_up_tokenization_spaces=False,
     )
     if add_evt_token:
-        tokenizer.add_special_tokens({'additional_special_tokens': ['[EVT]']})
+        tokenizer.add_special_tokens({'additional_special_tokens': ['«EVT»']})
     tokenizer.save_pretrained(output_path)
 
 def parse_args():
