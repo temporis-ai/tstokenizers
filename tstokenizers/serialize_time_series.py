@@ -2,7 +2,7 @@
 python -m tstokenizers.serialize_time_series \
   --input-path=path \
   --output-path=path \
-  --quantiles-path=path \
+  --quantiles-path=quantiles.csv \
   --patch-len=8 \
   --patch-spacing=480 \
   --quant-scale=100
@@ -17,7 +17,7 @@ import pyarrow.parquet as pq
 
 def serialize_time_series(input_path, output_path, quantiles_path, patch_len, patch_spacing, quant_scale):
     df = pd.read_csv(input_path, index_col='timestamp')
-    quantiles = pd.read_pickle(quantiles_path)
+    quantiles = pd.read_csv(quantiles_path, index_col=0, float_precision='round_trip')
 
     df = clip(df, quantiles)
     df = normalize(df, quantiles)
