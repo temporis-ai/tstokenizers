@@ -10,7 +10,6 @@ python -m tstokenizers.serialize_time_series \
 
 from tstokenizers.transforms import clip, normalize, quantize, to_text
 import argparse
-import json
 import numpy as np
 import pandas as pd
 import pyarrow as pa
@@ -19,9 +18,9 @@ import pyarrow.parquet as pq
 def serialize_time_series(input_path, output_path, quantiles_path, patch_len, patch_spacing, quant_scale):
     df = pd.read_csv(input_path, index_col='timestamp')
     quantiles = pd.read_pickle(quantiles_path)
+
     df = clip(df, quantiles)
     df = normalize(df, quantiles)
-
     values = df[quantiles.columns].to_numpy()
     values = make_windows(values, patch_len, patch_spacing)
     values = values.transpose(0, 2, 1)
@@ -30,16 +29,12 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
     values = values.reshape(values.shape[0], -1)
     texts = [to_text(v) for v in values]
 
-    config = {
-        'patch_len': patch_len,
-        'patch_spacing': patch_spacing,
-        'quant_scale': quant_scale,
-        'quantiles': quantiles.to_dict(orient='split'),
+    metadata = {
+        'patch_len': str(patch_len),
+        'patch_spacing': str(patch_spacing),
+        'quant_scale': str(quant_scale),
     }
-    table = pa.table(
-        {'timestamp': df.index[:len(texts)], 'text': texts},
-        metadata={'tstokenizers': json.dumps(config)},
-    )
+    table = pa.table({'timestamp': df.index[:len(texts)], 'text': texts}, metadata=metadata)
     pq.write_table(table, output_path)
 
 def make_windows(values, window, spacing):
