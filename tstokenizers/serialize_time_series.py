@@ -8,7 +8,6 @@ python -m tstokenizers.serialize_time_series \
   --quant-scale=100
 '''
 
-from tstokenizers.codebook import CHUNK_SIZE
 from tstokenizers.transforms import clip, normalize, quantize, to_text
 import argparse
 import json
@@ -35,14 +34,10 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
         'patch_len': patch_len,
         'patch_spacing': patch_spacing,
         'quant_scale': quant_scale,
-        'patch_text_len': patch_len * len(quantiles.columns) * CHUNK_SIZE,
         'quantiles': quantiles.to_dict(orient='split'),
     }
     table = pa.table(
-        {
-            'timestamp': pa.array(df.index[:len(texts)]),
-            'text': pa.array(texts, type=pa.string()),
-        },
+        {'timestamp': df.index[:len(texts)], 'text': texts},
         metadata={'tstokenizers': json.dumps(config)},
     )
     pq.write_table(table, output_path)
