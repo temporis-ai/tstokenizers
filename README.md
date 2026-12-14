@@ -32,16 +32,6 @@ df_decoded = serializer.decode(text)
 patch_text_len = serializer.patch_text_len()
 ```
 
-Serialize a whole time series offline, one patch for every starting row. The
-input is a CSV with a `timestamp` column and one column per series, and the
-quantiles are a pickled DataFrame. The output is a Parquet file with a
-`timestamp` column, the first point of each patch, and a `text` column. The
-points of a patch are `patch_spacing` rows apart:
-
-```bash
-tstokenizers-serialize --input-path=path --output-path=path --quantiles-path=path --patch-len=8 --patch-spacing=1 --quant-scale=100
-```
-
 Train a BPE tokenizer on a Hugging Face dataset with a `text` column, where each entry is the text of one patch:
 
 ```bash
