@@ -9,7 +9,7 @@ description = "Time series tokenizer for autoregressive modeling"
 readme = "README.md"
 license = "Apache-2.0"
 authors = [{ name = "Yi Jiang", email = "yijiang@temporis.co" }]
-dependencies = ["datasets~=4.8.4", "numpy~=2.0", "pandas~=2.2", "pyarrow~=26.0", "scipy~=1.15", "tokenizers~=0.21.4", "transformers~=4.51.3"]
+dependencies = ["datasets~=4.8.4", "numpy~=2.0", "pandas~=2.2", "pyarrow>=21.0.0", "scipy~=1.15", "tokenizers~=0.21.4", "transformers~=4.51.3"]
 
 [project.urls]
 Repository = "https://github.com/temporis-ai/tstokenizers"
