@@ -1,32 +1,32 @@
 '''
-python create_quantiles.py \
-  --input_path=path \
-  --output_path=quantiles.pkl
+python -m tstokenizers.compute_quantiles \
+  --input-path=path \
+  --output-path=quantiles.csv
 '''
 
 import argparse
 import pandas as pd
 
-def create_quantiles(input_path, output_path):
+def compute_quantiles(input_path, output_path):
     df = pd.read_csv(input_path, index_col='timestamp')
-    quantiles = df.quantile([0.01, 0.99])
-    quantiles.to_pickle(output_path)
+    quantiles = df.quantile([0, 0.01, 0.99, 1])
+    quantiles.to_csv(output_path)
 
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        '--input_path',
+        '--input-path',
         type=str,
     )
     parser.add_argument(
-        '--output_path',
+        '--output-path',
         type=str,
     )
     return parser.parse_args()
 
 def main():
     args = parse_args()
-    create_quantiles(args.input_path, args.output_path)
+    compute_quantiles(args.input_path, args.output_path)
 
 if __name__ == '__main__':
     main()
