@@ -22,7 +22,6 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
     quantiles = pd.read_pickle(quantiles_path)
     df = clip(df, quantiles)
     df = normalize(df, quantiles)
-    index = df.index
 
     values = df[quantiles.columns].to_numpy()
     values = make_windows(values, patch_len, patch_spacing)
@@ -32,11 +31,6 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
     values = values.reshape(values.shape[0], -1)
     texts = [to_text(v) for v in values]
 
-    # One row per patch: the timestamp of its first point, and its text
-    table = pa.table({
-        'timestamp': pa.array(index[:len(texts)]),
-        'text': pa.array(texts, type=pa.string()),
-    })
     config = {
         'patch_len': patch_len,
         'patch_spacing': patch_spacing,
@@ -44,7 +38,13 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
         'patch_text_len': patch_len * len(quantiles.columns) * CHUNK_SIZE,
         'quantiles': quantiles.to_dict(orient='split'),
     }
-    table = table.replace_schema_metadata({'tstokenizers': json.dumps(config)})
+    table = pa.table(
+        {
+            'timestamp': pa.array(df.index[:len(texts)]),
+            'text': pa.array(texts, type=pa.string()),
+        },
+        metadata={'tstokenizers': json.dumps(config)},
+    )
     pq.write_table(table, output_path)
 
 def make_windows(values, window, spacing):
