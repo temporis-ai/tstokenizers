@@ -16,8 +16,8 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 def serialize_time_series(input_path, output_path, quantiles_path, patch_len, patch_spacing, quant_scale):
-    df = pd.read_csv(input_path, index_col='timestamp')
-    quantiles = pd.read_csv(quantiles_path, index_col=0, float_precision='round_trip')
+    df = pd.read_csv(input_path, index_col='timestamp', float_precision='round_trip')
+    quantiles = pd.read_csv(quantiles_path, index_col='quantile', float_precision='round_trip')
 
     df = clip(df, quantiles)
     df = normalize(df, quantiles)
