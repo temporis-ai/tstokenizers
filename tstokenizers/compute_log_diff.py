@@ -2,7 +2,7 @@
 python -m tstokenizers.compute_log_diff \
   --input-path=path \
   --output-path=path \
-  --patch-spacing=480
+  --patch-spacing=number
 '''
 
 import argparse
