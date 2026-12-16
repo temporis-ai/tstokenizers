@@ -7,15 +7,14 @@ python -m tstokenizers.eval_tokenizer \
 
 from datasets import load_from_disk
 from transformers import AutoTokenizer
-from tstokenizers import Processor
 import argparse
 
 def eval_tokenizer(tokenizer_path, dataset_path, num_proc):
-    processor = Processor(AutoTokenizer.from_pretrained(tokenizer_path))
+    tokenizer = AutoTokenizer.from_pretrained(tokenizer_path)
     def add_lengths(example):
         text = example['text']
-        token_ids = processor.encode(text, len(text))
-        return {'num_chars': len(text), 'num_tokens': len(token_ids) - 1} # Exclude BOS token
+        token_ids = tokenizer(text)['input_ids']
+        return {'num_chars': len(text), 'num_tokens': len(token_ids)}
 
     dataset = load_from_disk(dataset_path)
     dataset = dataset.map(add_lengths, remove_columns=dataset.column_names, num_proc=num_proc)
