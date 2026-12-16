@@ -15,8 +15,8 @@ dependencies = ["datasets~=4.8.4", "numpy~=2.0", "pandas~=2.2", "scipy~=1.15", "
 Repository = "https://github.com/temporis-ai/tstokenizers"
 
 [project.scripts]
+tstokenizers-log-diff = "tstokenizers.compute_log_diff:main"
+tstokenizers-quantile = "tstokenizers.compute_quantiles:main"
 tstokenizers-train = "tstokenizers.train_tokenizer:main"
 tstokenizers-slice = "tstokenizers.slice_tokenizer:main"
 tstokenizers-eval = "tstokenizers.eval_tokenizer:main"
-tstokenizers-quantile = "tstokenizers.compute_quantiles:main"
-tstokenizers-log-diff = "tstokenizers.compute_log_diff:main"
