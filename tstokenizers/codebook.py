@@ -11,5 +11,5 @@ def cell_to_value(row, col):
 
 CHUNK_SIZE = 2
 ALPHABET = [chr(i) for i in range(32, 127)]
-TEXT_TO_VALUE = {x + y: cell_to_value(i, j) for i, x in enumerate(ALPHABET) for j, y in enumerate(ALPHABET)}
-VALUE_TO_TEXT = {value: text for text, value in TEXT_TO_VALUE.items()}
+CHUNK_TO_VALUE = {x + y: cell_to_value(i, j) for i, x in enumerate(ALPHABET) for j, y in enumerate(ALPHABET)}
+VALUE_TO_CHUNK = {value: chunk for chunk, value in CHUNK_TO_VALUE.items()}
