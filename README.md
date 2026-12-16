@@ -26,7 +26,7 @@ df = pd.DataFrame({
 })
 quantiles = df.quantile([0.01, 0.99])
 
-serializer = Serializer(quantiles, patch_len=8, quant_scale=100)
+serializer = Serializer(quantiles, patch_len=8, quantization_scale=100)
 text = serializer.encode(df)
 df_decoded = serializer.decode(text)
 patch_text_len = serializer.patch_text_len()
