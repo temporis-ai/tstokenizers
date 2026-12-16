@@ -12,8 +12,8 @@ import argparse
 def eval_tokenizer(tokenizer_path, dataset_path, num_proc):
     tokenizer = AutoTokenizer.from_pretrained(tokenizer_path)
     def count(example):
-        num_chars = len(example['text'])
-        num_tokens = len(tokenizer(example['text'])['input_ids'])
+        num_chars = len(example['patch_text'])
+        num_tokens = len(tokenizer(example['patch_text'])['input_ids'])
         return {'num_chars': num_chars, 'num_tokens': num_tokens}
 
     dataset = load_from_disk(dataset_path)
