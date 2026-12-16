@@ -13,7 +13,7 @@ import argparse
 def eval_tokenizer(tokenizer_path, dataset_path, num_proc):
     processor = Processor(AutoTokenizer.from_pretrained(tokenizer_path))
     def add_lengths(example):
-        text = example['text']
+        text = example['patch_text']
         token_ids = processor.encode(text, len(text))
         return {'num_chars': len(text), 'num_tokens': len(token_ids) - 1} # Exclude BOS token
 
