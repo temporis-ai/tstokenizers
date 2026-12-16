@@ -33,4 +33,4 @@ class Serializer:
         return df
 
     def patch_text_len(self):
-        return self.patch_len * self.num_columns * CHUNK_SIZE
+        return self.patch_len * self.num_columns * CODE_LEN
