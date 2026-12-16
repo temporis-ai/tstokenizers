@@ -15,7 +15,7 @@ def train_tokenizer(dataset_path, output_path, vocab_size, add_evt_token=False):
     dataset = load_from_disk(dataset_path)
     def iterator():
         for batch in dataset.iter(batch_size=1000):
-            yield batch['text']
+            yield batch['patch_text']
 
     tokenizer = Tokenizer(models.BPE())
     trainer = trainers.BpeTrainer(
