@@ -11,13 +11,14 @@ import argparse
 
 def eval_tokenizer(tokenizer_path, dataset_path, num_proc):
     tokenizer = AutoTokenizer.from_pretrained(tokenizer_path)
-    def add_lengths(example):
+    def count(example):
         text = example['text']
-        token_ids = tokenizer(text)['input_ids']
-        return {'num_chars': len(text), 'num_tokens': len(token_ids)}
+        num_chars = len(text)
+        num_tokens = len(tokenizer(text)['input_ids'])
+        return {'num_chars': num_chars, 'num_tokens': num_tokens}
 
     dataset = load_from_disk(dataset_path)
-    dataset = dataset.map(add_lengths, remove_columns=dataset.column_names, num_proc=num_proc)
+    dataset = dataset.map(count, remove_columns=dataset.column_names, num_proc=num_proc)
     return sum(dataset['num_tokens']) / sum(dataset['num_chars'])
 
 def parse_args():
