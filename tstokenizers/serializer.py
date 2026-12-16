@@ -3,11 +3,11 @@ import pandas as pd
 
 class Serializer:
     def __init__(self, quantiles, patch_len, quantization_scale):
+        self.quantization_scale = quantization_scale
         self.patch_len = patch_len
         self.quantiles = quantiles
         self.columns = quantiles.columns
         self.num_columns = len(quantiles.columns)
-        self.quantization_scale = quantization_scale
 
     def encode(self, df):
         df = clip(df, self.quantiles)
