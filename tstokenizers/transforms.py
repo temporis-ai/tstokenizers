@@ -1,4 +1,4 @@
-from .codebook import CHUNK_SIZE, CHUNK_TO_VALUE, VALUE_TO_CHUNK
+from .codebook import CODE_LEN, CODE_TO_VALUE, VALUE_TO_CODE
 from scipy.fft import dct, idct
 import numpy as np
 
@@ -27,7 +27,7 @@ def dequantize(values, scale):
     return values
 
 def to_text(values):
-    return ''.join(VALUE_TO_CHUNK[v] for v in values)
+    return ''.join(VALUE_TO_CODE[v] for v in values)
 
 def from_text(text):
-    return np.array([CHUNK_TO_VALUE[text[i:i+CHUNK_SIZE]] for i in range(0, len(text), CHUNK_SIZE)])
+    return np.array([CODE_TO_VALUE[text[i:i+CODE_LEN]] for i in range(0, len(text), CODE_LEN)])
