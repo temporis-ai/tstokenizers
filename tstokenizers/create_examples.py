@@ -7,7 +7,7 @@ python -m tstokenizers.create_examples \
   --num-patches=number
 '''
 
-from datasets import Dataset, DatasetDict, load_from_disk
+from datasets import Dataset, load_from_disk
 import argparse
 import json
 
@@ -23,7 +23,7 @@ def create_examples(input_path, output_path, num_patches):
             yield {'timestamp': timestamps[start], 'example_text': example_text}
 
     examples = Dataset.from_generator(generate_examples)
-    DatasetDict({'train': examples}).save_to_disk(output_path)
+    examples.save_to_disk(output_path)
 
     config = {'num_patches': num_patches, **config}
     with open(f'{output_path}/metadata.json', 'w') as f:
