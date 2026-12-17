@@ -11,7 +11,7 @@ import pandas as pd
 
 def compute_log_diff(input_path, output_path, patch_spacing):
     df = pd.read_csv(input_path, index_col='timestamp', float_precision='round_trip')
-    df = np.log1p(df.pct_change(patch_spacing).iloc[patch_spacing:])
+    df = np.log1p(df.pct_change(patch_spacing, fill_method=None).iloc[patch_spacing:])
     df.to_csv(output_path)
 
 def parse_args():
