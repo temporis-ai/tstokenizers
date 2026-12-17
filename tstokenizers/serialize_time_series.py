@@ -28,7 +28,8 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
     values = values.reshape(values.shape[0], -1)
     texts = [to_text(v) for v in values]
 
-    dataset = Dataset.from_dict({'timestamp': df.index[:len(texts)].to_numpy(), 'patch_text': texts})
+    timestamps = df.index[:len(texts)]
+    dataset = Dataset.from_dict({'timestamp': timestamps, 'patch_text': texts})
     dataset.save_to_disk(output_path)
 
 def make_windows(values, window, spacing):
