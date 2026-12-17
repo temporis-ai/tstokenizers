@@ -23,19 +23,18 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
     df = clip(df, quantiles)
     df = normalize(df, quantiles)
     values = df[quantiles.columns].to_numpy()
-    timestamps = df.index
 
-    def process(example):
-        start = example['start']
-        patch = values[start:start + patch_len * patch_spacing:patch_spacing]
+    def process(example, index):
+        patch = values[index:index + patch_len * patch_spacing:patch_spacing]
         patch = patch.transpose(1, 0)
         patch = quantize(patch, quantization_scale)
         patch = patch.transpose(1, 0)
         patch = patch.reshape(-1)
-        return {'timestamp': timestamps[start], 'patch_text': to_text(patch)}
+        example['patch_text'] = to_text(patch)
+        return example
 
-    starts = range(len(values) - (patch_len - 1) * patch_spacing)
-    Dataset.from_generator(lambda: ({'start': i} for i in starts)).map(process, remove_columns=['start'], num_proc=num_proc).save_to_disk(output_path)
+    timestamps = df.index[:len(values) - (patch_len - 1) * patch_spacing]
+    Dataset.from_generator(lambda: ({'timestamp': t} for t in timestamps)).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
     parser = argparse.ArgumentParser()
