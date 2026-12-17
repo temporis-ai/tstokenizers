@@ -3,9 +3,9 @@ python -m tstokenizers.serialize_time_series \
   --input-path=path \
   --output-path=path \
   --quantiles-path=quantiles.csv \
-  --patch-len=8 \
-  --patch-spacing=480 \
-  --quant-scale=100
+  --patch-len=number \
+  --patch-spacing=number \
+  --quantization-scale=number
 '''
 
 from tstokenizers.transforms import clip, normalize, quantize, to_text
@@ -15,7 +15,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-def serialize_time_series(input_path, output_path, quantiles_path, patch_len, patch_spacing, quant_scale):
+def serialize_time_series(input_path, output_path, quantiles_path, patch_len, patch_spacing, quantization_scale):
     df = pd.read_csv(input_path, index_col='timestamp', float_precision='round_trip')
     quantiles = pd.read_csv(quantiles_path, index_col='quantile', float_precision='round_trip')
 
@@ -24,7 +24,7 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
     values = df[quantiles.columns].to_numpy()
     values = make_windows(values, patch_len, patch_spacing)
     values = values.transpose(0, 2, 1)
-    values = quantize(values, quant_scale)
+    values = quantize(values, quantization_scale)
     values = values.transpose(0, 2, 1)
     values = values.reshape(values.shape[0], -1)
     texts = [to_text(v) for v in values]
@@ -32,9 +32,9 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
     metadata = {
         'patch_len': str(patch_len),
         'patch_spacing': str(patch_spacing),
-        'quant_scale': str(quant_scale),
+        'quantization_scale': str(quantization_scale),
     }
-    table = pa.table({'timestamp': df.index[:len(texts)], 'text': texts}, metadata=metadata)
+    table = pa.table({'timestamp': df.index[:len(texts)], 'patch_text': texts}, metadata=metadata)
     pq.write_table(table, output_path)
 
 def make_windows(values, window, spacing):
@@ -65,14 +65,14 @@ def parse_args():
         type=int,
     )
     parser.add_argument(
-        '--quant-scale',
+        '--quantization-scale',
         type=float,
     )
     return parser.parse_args()
 
 def main():
     args = parse_args()
-    serialize_time_series(args.input_path, args.output_path, args.quantiles_path, args.patch_len, args.patch_spacing, args.quant_scale)
+    serialize_time_series(args.input_path, args.output_path, args.quantiles_path, args.patch_len, args.patch_spacing, args.quantization_scale)
 
 if __name__ == '__main__':
     main()
