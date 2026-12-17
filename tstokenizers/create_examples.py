@@ -4,19 +4,18 @@ export HF_HOME=
 python -m tstokenizers.create_examples \
   --input-path=path \
   --output-path=path \
-  --num-patches=number
+  --num-patches=number \
+  --patch-len=number \
+  --patch-spacing=number
 '''
 
 from datasets import Dataset, load_from_disk
 import argparse
-import json
 
-def create_examples(input_path, output_path, num_patches):
+def create_examples(input_path, output_path, num_patches, patch_len, patch_spacing):
     dataset = load_from_disk(input_path)
-    with open(f'{input_path}/metadata.json') as f:
-        config = json.load(f)
     timestamps, texts = dataset['timestamp'][:], dataset['patch_text'][:]
-    spacing = config['patch_len'] * config['patch_spacing']
+    spacing = patch_len * patch_spacing
     def generate_examples():
         for start in range(len(texts) - (num_patches - 1) * spacing):
             example_text = ''.join(texts[start:start + num_patches * spacing:spacing])
@@ -24,10 +23,6 @@ def create_examples(input_path, output_path, num_patches):
 
     examples = Dataset.from_generator(generate_examples)
     examples.save_to_disk(output_path)
-
-    config = {'num_patches': num_patches, **config}
-    with open(f'{output_path}/metadata.json', 'w') as f:
-        json.dump(config, f, indent=2)
 
 def parse_args():
     parser = argparse.ArgumentParser()
@@ -43,11 +38,19 @@ def parse_args():
         '--num-patches',
         type=int,
     )
+    parser.add_argument(
+        '--patch-len',
+        type=int,
+    )
+    parser.add_argument(
+        '--patch-spacing',
+        type=int,
+    )
     return parser.parse_args()
 
 def main():
     args = parse_args()
-    create_examples(args.input_path, args.output_path, args.num_patches)
+    create_examples(args.input_path, args.output_path, args.num_patches, args.patch_len, args.patch_spacing)
 
 if __name__ == '__main__':
     main()

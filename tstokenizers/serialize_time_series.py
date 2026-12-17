@@ -11,7 +11,6 @@ python -m tstokenizers.serialize_time_series \
 from datasets import Dataset
 from tstokenizers.transforms import clip, normalize, quantize, to_text
 import argparse
-import json
 import numpy as np
 import pandas as pd
 
@@ -31,14 +30,6 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
 
     dataset = Dataset.from_dict({'timestamp': df.index[:len(texts)].to_numpy(), 'patch_text': texts})
     dataset.save_to_disk(output_path)
-
-    config = {
-        'patch_len': patch_len,
-        'patch_spacing': patch_spacing,
-        'quantization_scale': quantization_scale,
-    }
-    with open(f'{output_path}/metadata.json', 'w') as f:
-        json.dump(config, f, indent=2)
 
 def make_windows(values, window, spacing):
     starts = np.arange(0, len(values) - (window - 1) * spacing)
