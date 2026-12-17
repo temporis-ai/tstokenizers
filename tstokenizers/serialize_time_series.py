@@ -1,41 +1,41 @@
 '''
+export HF_HOME=
+
 python -m tstokenizers.serialize_time_series \
   --input-path=path \
   --output-path=path \
   --quantiles-path=quantiles.csv \
   --patch-len=number \
   --patch-spacing=number \
-  --quantization-scale=number
+  --quantization-scale=number \
+  --num-proc=number
 '''
 
 from datasets import Dataset
 from tstokenizers.transforms import clip, normalize, quantize, to_text
 import argparse
-import numpy as np
 import pandas as pd
 
-def serialize_time_series(input_path, output_path, quantiles_path, patch_len, patch_spacing, quantization_scale):
+def serialize_time_series(input_path, output_path, quantiles_path, patch_len, patch_spacing, quantization_scale, num_proc):
     df = pd.read_csv(input_path, index_col='timestamp', float_precision='round_trip')
     quantiles = pd.read_csv(quantiles_path, index_col='quantile', float_precision='round_trip')
 
     df = clip(df, quantiles)
     df = normalize(df, quantiles)
     values = df[quantiles.columns].to_numpy()
-    values = make_windows(values, patch_len, patch_spacing)
-    values = values.transpose(0, 2, 1)
-    values = quantize(values, quantization_scale)
-    values = values.transpose(0, 2, 1)
-    values = values.reshape(values.shape[0], -1)
-    texts = [to_text(v) for v in values]
+    timestamps = df.index
 
-    timestamps = df.index[:len(texts)]
-    dataset = Dataset.from_dict({'timestamp': timestamps, 'patch_text': texts})
-    dataset.save_to_disk(output_path)
+    def process(example):
+        start = example['start']
+        patch = values[start:start + patch_len * patch_spacing:patch_spacing]
+        patch = patch.transpose(1, 0)
+        patch = quantize(patch, quantization_scale)
+        patch = patch.transpose(1, 0)
+        patch = patch.reshape(-1)
+        return {'timestamp': timestamps[start], 'patch_text': to_text(patch)}
 
-def make_windows(values, window, spacing):
-    starts = np.arange(0, len(values) - (window - 1) * spacing)
-    indices = starts[:, None] + np.arange(window) * spacing
-    return values[indices]
+    starts = range(len(values) - (patch_len - 1) * patch_spacing)
+    Dataset.from_generator(lambda: ({'start': i} for i in starts)).map(process, remove_columns=['start'], num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
     parser = argparse.ArgumentParser()
@@ -63,11 +63,15 @@ def parse_args():
         '--quantization-scale',
         type=float,
     )
+    parser.add_argument(
+        '--num-proc',
+        type=int,
+    )
     return parser.parse_args()
 
 def main():
     args = parse_args()
-    serialize_time_series(args.input_path, args.output_path, args.quantiles_path, args.patch_len, args.patch_spacing, args.quantization_scale)
+    serialize_time_series(args.input_path, args.output_path, args.quantiles_path, args.patch_len, args.patch_spacing, args.quantization_scale, args.num_proc)
 
 if __name__ == '__main__':
     main()
