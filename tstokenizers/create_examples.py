@@ -13,13 +13,14 @@ import argparse
 
 def create_examples(input_path, output_path, num_patches, patch_len, patch_spacing, num_proc):
     dataset = load_from_disk(input_path)
+    window, spacing = num_patches, patch_len * patch_spacing
+    length = len(dataset) - (window - 1) * spacing
     def process(example, index):
-        window, spacing = num_patches, patch_len * patch_spacing
         patches = dataset[index:index + window * spacing:spacing]
         example['example_text'] = ''.join(patches['patch_text'])
         return example
 
-    timestamps = dataset['timestamp'][:len(dataset) - (num_patches - 1) * patch_len * patch_spacing]
+    timestamps = dataset['timestamp'][:length]
     Dataset.from_generator(lambda: ({'timestamp': t} for t in timestamps)).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
