@@ -12,23 +12,23 @@ class Serializer:
     def encode(self, df):
         df = clip(df, self.quantiles)
         df = normalize(df, self.quantiles)
-        values = df[self.columns].to_numpy()
-        values = values.reshape(-1, self.patch_len, self.num_columns)
-        values = values.transpose(0, 2, 1)
-        values = quantize(values, self.quantization_scale)
-        values = values.transpose(0, 2, 1)
-        values = values.reshape(-1)
-        text = to_text(values)
+        patches = df[self.columns].to_numpy()
+        patches = patches.reshape(-1, self.patch_len, self.num_columns)
+        patches = patches.transpose(0, 2, 1)
+        patches = quantize(patches, self.quantization_scale)
+        patches = patches.transpose(0, 2, 1)
+        patches = patches.reshape(-1)
+        text = to_text(patches)
         return text
 
     def decode(self, text):
-        values = from_text(text)
-        values = values.reshape(-1, self.patch_len, self.num_columns)
-        values = values.transpose(0, 2, 1)
-        values = dequantize(values, self.quantization_scale)
-        values = values.transpose(0, 2, 1)
-        values = values.reshape(-1, self.num_columns)
-        df = pd.DataFrame(values, columns=self.columns)
+        patches = from_text(text)
+        patches = patches.reshape(-1, self.patch_len, self.num_columns)
+        patches = patches.transpose(0, 2, 1)
+        patches = dequantize(patches, self.quantization_scale)
+        patches = patches.transpose(0, 2, 1)
+        patches = patches.reshape(-1, self.num_columns)
+        df = pd.DataFrame(patches, columns=self.columns)
         df = denormalize(df, self.quantiles)
         return df
 
