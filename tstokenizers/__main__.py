@@ -1,0 +1,25 @@
+'''
+python -m tstokenizers script --flag=value
+'''
+
+from importlib import import_module
+import argparse
+import sys
+
+def parse_args(argv):
+    parser = argparse.ArgumentParser()
+    subparsers = parser.add_subparsers()
+    subparsers.add_parser('compute-log-diff').set_defaults(module='tstokenizers.compute_log_diff')
+    subparsers.add_parser('compute-quantiles').set_defaults(module='tstokenizers.compute_quantiles')
+    subparsers.add_parser('train-tokenizer').set_defaults(module='tstokenizers.train_tokenizer')
+    subparsers.add_parser('slice-tokenizer').set_defaults(module='tstokenizers.slice_tokenizer')
+    subparsers.add_parser('eval-tokenizer').set_defaults(module='tstokenizers.eval_tokenizer')
+    return parser.parse_args(argv[1:])
+
+def main():
+    args = parse_args(sys.argv[:2])
+    sys.argv = [args.module, *sys.argv[2:]]
+    import_module(args.module).main()
+
+if __name__ == '__main__':
+    main()
