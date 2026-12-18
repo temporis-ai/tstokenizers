@@ -9,8 +9,8 @@ python -m tstokenizers.serialize_time_series \
   --num-proc=number
 '''
 
+from .transforms import clip, normalize, quantize, to_text
 from datasets import Dataset
-from tstokenizers.transforms import clip, normalize, quantize, to_text
 import argparse
 import pandas as pd
 
