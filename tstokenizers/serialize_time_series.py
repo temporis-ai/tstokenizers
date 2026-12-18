@@ -18,7 +18,6 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
     df = pd.read_csv(input_path, index_col='timestamp', float_precision='round_trip')
     quantiles = pd.read_csv(quantiles_path, index_col='quantile', float_precision='round_trip')
     window, spacing = patch_len, patch_spacing
-    length = len(df) - (window - 1) * spacing
 
     df = clip(df, quantiles)
     df = normalize(df, quantiles)
@@ -32,6 +31,7 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
         example['patch_text'] = to_text(values)
         return example
 
+    length = len(df) - (window - 1) * spacing
     Dataset.from_generator(lambda: ({'timestamp': t} for t in df.index[:length])).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
