@@ -20,7 +20,7 @@ def create_examples(input_path, output_path, num_patches, patch_len, patch_spaci
         return example
 
     length = len(dataset) - (count - 1) * step
-    dataset.select_columns('timestamp').take(length).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
+    dataset.take(length).select_columns('timestamp').map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
     parser = argparse.ArgumentParser()
