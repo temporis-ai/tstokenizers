@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tstokenizers"
-version = "0.4.1"
+version = "0.5.0"
 description = "Time series tokenizer for autoregressive modeling"
 readme = "README.md"
 license = "Apache-2.0"
@@ -15,10 +15,4 @@ dependencies = ["datasets~=4.8.4", "numpy~=2.0", "pandas~=2.2", "scipy~=1.15", "
 Repository = "https://github.com/temporis-ai/tstokenizers"
 
 [project.scripts]
-tstokenizers-log-diff = "tstokenizers.compute_log_diff:main"
-tstokenizers-quantile = "tstokenizers.compute_quantiles:main"
-tstokenizers-serialize = "tstokenizers.serialize_time_series:main"
-tstokenizers-examples = "tstokenizers.create_examples:main"
-tstokenizers-train = "tstokenizers.train_tokenizer:main"
-tstokenizers-slice = "tstokenizers.slice_tokenizer:main"
-tstokenizers-eval = "tstokenizers.eval_tokenizer:main"
+tstokenizers = "tstokenizers.__main__:main"
