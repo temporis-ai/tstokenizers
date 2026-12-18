@@ -11,6 +11,3 @@ import sys
 def main():
     name = sys.argv.pop(1)
     import_module(f'tstokenizers.{name}').main()
-
-if __name__ == '__main__':
-    main()
