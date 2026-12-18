@@ -35,7 +35,7 @@ patch_text_len = serializer.patch_text_len()
 Train a BPE tokenizer on a Hugging Face dataset with a `patch_text` column, where each entry is the text of one patch:
 
 ```bash
-tstokenizers-train --dataset-path=path --output-path=path --vocab-size=1024
+tstokenizers train_tokenizer --dataset-path=path --output-path=path --vocab-size=1024
 ```
 
 Encode text into token ids:
