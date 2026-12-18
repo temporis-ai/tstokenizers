@@ -58,3 +58,18 @@ https://arxiv.org/abs/2501.09747
 ## License
 
 Apache 2.0
+
+## Check a CSV before computing quantiles
+
+From a source checkout, check the raw values or the output of
+`compute_log_diff` before using that same file for quantiles or serialization:
+
+```bash
+python tools/check_csv.py series.csv
+```
+
+For example, `timestamp,price` followed by `2026-01-01,12.5` passes (exit 0).
+Replacing the price with `inf` stops the check at line 2, column price (exit 1).
+The check reads one row at a time, rejects empty cells and nonfinite or
+nonnumeric observations, and leaves the input alone. Timestamps must be
+present but their format and order are not checked.
