@@ -8,7 +8,7 @@ python -m tstokenizers.create_examples \
   --num-proc=number
 '''
 
-from datasets import Dataset, load_from_disk
+from datasets import load_from_disk
 import argparse
 
 def create_examples(input_path, output_path, num_patches, patch_len, patch_spacing, num_proc):
@@ -20,7 +20,7 @@ def create_examples(input_path, output_path, num_patches, patch_len, patch_spaci
         example['example_text'] = ''.join(patches['patch_text'])
         return example
 
-    Dataset.from_generator(lambda: ({'timestamp': t} for t in dataset['timestamp'][:length])).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
+    dataset.select_columns('timestamp').take(length).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
     parser = argparse.ArgumentParser()
