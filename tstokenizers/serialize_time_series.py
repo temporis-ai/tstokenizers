@@ -30,8 +30,7 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
         example['patch_text'] = to_text(values)
         return example
 
-    count = len(array) - (patch_len - 1) * patch_spacing
-    timestamps = df.index[:count]
+    timestamps = df.index[:len(array) - (patch_len - 1) * patch_spacing]
     Dataset.from_generator(lambda: ({'timestamp': t} for t in timestamps)).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
