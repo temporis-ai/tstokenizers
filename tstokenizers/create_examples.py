@@ -12,8 +12,8 @@ from datasets import load_from_disk
 import argparse
 
 def create_examples(input_path, output_path, num_patches, patch_len, patch_spacing, num_proc):
-    dataset = load_from_disk(input_path)
     window, spacing = num_patches, patch_len * patch_spacing
+    dataset = load_from_disk(input_path)
     def process(example, index):
         patches = dataset[index:index + window * spacing:spacing]
         example['example_text'] = ''.join(patches['patch_text'])

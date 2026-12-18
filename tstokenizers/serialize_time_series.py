@@ -15,9 +15,9 @@ import argparse
 import pandas as pd
 
 def serialize_time_series(input_path, output_path, quantiles_path, patch_len, patch_spacing, quantization_scale, num_proc):
+    window, spacing = patch_len, patch_spacing
     df = pd.read_csv(input_path, index_col='timestamp', float_precision='round_trip')
     quantiles = pd.read_csv(quantiles_path, index_col='quantile', float_precision='round_trip')
-    window, spacing = patch_len, patch_spacing
 
     df = clip(df, quantiles)
     df = normalize(df, quantiles)
