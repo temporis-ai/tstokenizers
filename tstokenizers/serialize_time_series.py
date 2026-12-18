@@ -1,6 +1,4 @@
 '''
-export HF_HOME=
-
 python -m tstokenizers.serialize_time_series \
   --input-path=path \
   --output-path=path \

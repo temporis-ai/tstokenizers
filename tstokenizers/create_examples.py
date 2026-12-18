@@ -1,6 +1,4 @@
 '''
-export HF_HOME=
-
 python -m tstokenizers.create_examples \
   --input-path=path \
   --output-path=path \
