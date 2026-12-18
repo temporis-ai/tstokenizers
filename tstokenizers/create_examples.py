@@ -19,8 +19,8 @@ def create_examples(input_path, output_path, num_patches, patch_len, patch_spaci
         example['example_text'] = ''.join(texts)
         return example
 
-    length = len(dataset) - (count - 1) * step
-    dataset.take(length).select_columns('timestamp').map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
+    timestamps = dataset.select_columns('timestamp').take(len(dataset) - (count - 1) * step)
+    timestamps.map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
     parser = argparse.ArgumentParser()
