@@ -1,6 +1,5 @@
 '''
-python -m tstokenizers script \
-  --flag=value
+python -m tstokenizers script --flag=value
 '''
 
 from importlib import import_module
