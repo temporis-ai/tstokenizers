@@ -32,7 +32,12 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
         return example
 
     length = len(df) - (window - 1) * spacing
-    Dataset.from_generator(lambda: ({'timestamp': t} for t in df.index[:length])).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
+    timestamps = df.index[:length]
+    def generate():
+        for timestamp in timestamps:
+            yield {'timestamp': timestamp}
+
+    Dataset.from_generator(generate).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
     parser = argparse.ArgumentParser()
