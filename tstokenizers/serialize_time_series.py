@@ -22,7 +22,8 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
     df = normalize(df, quantiles)
     array = df[quantiles.columns].to_numpy()
     def process(example, index):
-        values = array[index:index + patch_len * patch_spacing:patch_spacing]
+        window, spacing = patch_len, patch_spacing
+        values = array[index:index + window * spacing:spacing]
         values = values.transpose(1, 0)
         values = quantize(values, quantization_scale)
         values = values.transpose(1, 0)
