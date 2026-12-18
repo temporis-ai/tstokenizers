@@ -20,8 +20,7 @@ def create_examples(input_path, output_path, num_patches, patch_len, patch_spaci
         example['example_text'] = ''.join(patches['patch_text'])
         return example
 
-    timestamps = dataset['timestamp'][:length]
-    Dataset.from_generator(lambda: ({'timestamp': t} for t in timestamps)).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
+    Dataset.from_generator(lambda: ({'timestamp': t} for t in dataset['timestamp'][:length])).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
     parser = argparse.ArgumentParser()
