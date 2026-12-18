@@ -31,8 +31,8 @@ def serialize_patches(input_path, output_path, quantiles_path, patch_len, patch_
         example['patch_text'] = to_text(values)
         return example
 
-    length = len(df) - (count - 1) * step
-    generate = lambda: ({'timestamp': t} for t in df.index[:length])
+    timestamps = df.index[:len(df) - (count - 1) * step]
+    generate = lambda: ({'timestamp': timestamp} for timestamp in timestamps)
     Dataset.from_generator(generate).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
