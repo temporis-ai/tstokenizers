@@ -15,7 +15,7 @@ import argparse
 import pandas as pd
 
 def serialize_time_series(input_path, output_path, quantiles_path, patch_len, patch_spacing, quantization_scale, num_proc):
-    window, spacing = patch_len, patch_spacing
+    count, step = patch_len, patch_spacing
     df = pd.read_csv(input_path, index_col='timestamp', float_precision='round_trip')
     quantiles = pd.read_csv(quantiles_path, index_col='quantile', float_precision='round_trip')
 
@@ -23,7 +23,7 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
     df = normalize(df, quantiles)
     data = df[quantiles.columns].to_numpy()
     def process(example, index):
-        values = data[index:index + window * spacing:spacing]
+        values = data[index:index + count * step:step]
         values = values.transpose(1, 0)
         values = quantize(values, quantization_scale)
         values = values.transpose(1, 0)
@@ -31,7 +31,7 @@ def serialize_time_series(input_path, output_path, quantiles_path, patch_len, pa
         example['patch_text'] = to_text(values)
         return example
 
-    length = len(df) - (window - 1) * spacing
+    length = len(df) - (count - 1) * step
     generate = lambda: ({'timestamp': t} for t in df.index[:length])
     Dataset.from_generator(generate).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 

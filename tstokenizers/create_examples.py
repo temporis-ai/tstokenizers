@@ -12,14 +12,14 @@ from datasets import load_from_disk
 import argparse
 
 def create_examples(input_path, output_path, num_patches, patch_len, patch_spacing, num_proc):
-    window, spacing = num_patches, patch_len * patch_spacing
+    count, step = num_patches, patch_len * patch_spacing
     dataset = load_from_disk(input_path)
     def process(example, index):
-        patches = dataset[index:index + window * spacing:spacing]
+        patches = dataset[index:index + count * step:step]
         example['example_text'] = ''.join(patches['patch_text'])
         return example
 
-    length = len(dataset) - (window - 1) * spacing
+    length = len(dataset) - (count - 1) * step
     dataset.select_columns('timestamp').take(length).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
