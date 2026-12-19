@@ -44,8 +44,8 @@ Cut the text into patch texts and encode them into token ids:
 from transformers import AutoTokenizer
 from tstokenizers import Processor
 
-processor = Processor(AutoTokenizer.from_pretrained(path))
 patch_texts = [text[i:i + patch_text_len] for i in range(0, len(text), patch_text_len)]
+processor = Processor(AutoTokenizer.from_pretrained(path))
 token_ids = processor.encode(patch_texts)
 ```
 
