@@ -16,6 +16,7 @@ def parse_args(argv):
     subparsers.add_parser('train-tokenizer').set_defaults(module='tstokenizers.train_tokenizer')
     subparsers.add_parser('slice-tokenizer').set_defaults(module='tstokenizers.slice_tokenizer')
     subparsers.add_parser('eval-tokenizer').set_defaults(module='tstokenizers.eval_tokenizer')
+    subparsers.add_parser('tokenize-patches').set_defaults(module='tstokenizers.tokenize_patches')
     return parser.parse_args(argv[1:])
 
 def main():
