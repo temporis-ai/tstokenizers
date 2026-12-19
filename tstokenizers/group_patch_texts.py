@@ -1,5 +1,5 @@
 '''
-python -m tstokenizers.group_patches \
+python -m tstokenizers.group_patch_texts \
   --input-path=path \
   --output-path=path \
   --num-patches=number \
@@ -11,7 +11,7 @@ python -m tstokenizers.group_patches \
 from datasets import load_from_disk
 import argparse
 
-def group_patches(input_path, output_path, num_patches, patch_len, patch_spacing, num_proc):
+def group_patch_texts(input_path, output_path, num_patches, patch_len, patch_spacing, num_proc):
     count, step = num_patches, patch_len * patch_spacing
     dataset = load_from_disk(input_path)
     def process(example, index):
@@ -51,7 +51,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    group_patches(args.input_path, args.output_path, args.num_patches, args.patch_len, args.patch_spacing, args.num_proc)
+    group_patch_texts(args.input_path, args.output_path, args.num_patches, args.patch_len, args.patch_spacing, args.num_proc)
 
 if __name__ == '__main__':
     main()
