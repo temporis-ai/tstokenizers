@@ -38,7 +38,7 @@ Train a BPE tokenizer on a Hugging Face dataset with a `patch_text` column, wher
 tstokenizers train-tokenizer --dataset-path=path --output-path=path --vocab-size=1024
 ```
 
-Split the text into the text of each patch, and encode those into token ids:
+Cut the text into patch texts and encode them into token ids:
 
 ```python
 from transformers import AutoTokenizer
