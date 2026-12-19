@@ -15,8 +15,7 @@ def create_examples(input_path, output_path, num_patches, patch_len, patch_spaci
     count, step = num_patches, patch_len * patch_spacing
     dataset = load_from_disk(input_path)
     def process(example, index):
-        texts = dataset[index:index + count * step:step]['patch_text']
-        example['example_text'] = ''.join(texts)
+        example['patch_texts'] = dataset[index:index + count * step:step]['patch_text']
         return example
 
     timestamps = dataset.select_columns('timestamp').take(len(dataset) - (count - 1) * step)
