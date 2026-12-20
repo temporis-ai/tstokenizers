@@ -1,8 +1,8 @@
 '''
 python -m tstokenizers.serialize_patches \
   --csv-path=path \
-  --output-path=path \
   --quantiles-path=quantiles.csv \
+  --output-path=path \
   --patch-len=number \
   --patch-spacing=number \
   --quantization-scale=number \
@@ -14,7 +14,7 @@ from datasets import Dataset
 import argparse
 import pandas as pd
 
-def serialize_patches(csv_path, output_path, quantiles_path, patch_len, patch_spacing, quantization_scale, num_proc):
+def serialize_patches(csv_path, quantiles_path, output_path, patch_len, patch_spacing, quantization_scale, num_proc):
     count, step = patch_len, patch_spacing
     df = pd.read_csv(csv_path, index_col='timestamp', float_precision='round_trip')
     quantiles = pd.read_csv(quantiles_path, index_col='quantile', float_precision='round_trip')
@@ -42,11 +42,11 @@ def parse_args():
         type=str,
     )
     parser.add_argument(
-        '--output-path',
+        '--quantiles-path',
         type=str,
     )
     parser.add_argument(
-        '--quantiles-path',
+        '--output-path',
         type=str,
     )
     parser.add_argument(
@@ -69,7 +69,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    serialize_patches(args.csv_path, args.output_path, args.quantiles_path, args.patch_len, args.patch_spacing, args.quantization_scale, args.num_proc)
+    serialize_patches(args.csv_path, args.quantiles_path, args.output_path, args.patch_len, args.patch_spacing, args.quantization_scale, args.num_proc)
 
 if __name__ == '__main__':
     main()
