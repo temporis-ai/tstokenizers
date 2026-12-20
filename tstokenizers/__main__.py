@@ -21,7 +21,7 @@ def parse_args(argv):
 
 def main():
     args = parse_args(sys.argv[:2])
-    sys.argv = [args.module, *sys.argv[2:]]
+    sys.argv = [' '.join(sys.argv[:2]), *sys.argv[2:]]
     import_module(args.module).main()
 
 if __name__ == '__main__':
