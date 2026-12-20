@@ -1,6 +1,6 @@
 '''
 python -m tstokenizers.train_tokenizer \
-  --dataset-path=path \
+  --data-path=path \
   --output-path=path \
   --vocab-size=number \
   --add-evt-token
@@ -11,8 +11,8 @@ from tokenizers import Tokenizer, decoders, models, trainers
 from transformers import PreTrainedTokenizerFast
 import argparse
 
-def train_tokenizer(dataset_path, output_path, vocab_size, add_evt_token=False):
-    dataset = load_from_disk(dataset_path)
+def train_tokenizer(data_path, output_path, vocab_size, add_evt_token=False):
+    dataset = load_from_disk(data_path)
     def iterator():
         for batch in dataset.iter(batch_size=1000):
             yield batch['patch_text']
@@ -37,7 +37,7 @@ def train_tokenizer(dataset_path, output_path, vocab_size, add_evt_token=False):
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        '--dataset-path',
+        '--data-path',
         type=str,
     )
     parser.add_argument(
@@ -56,7 +56,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    train_tokenizer(args.dataset_path, args.output_path, args.vocab_size, args.add_evt_token)
+    train_tokenizer(args.data_path, args.output_path, args.vocab_size, args.add_evt_token)
 
 if __name__ == '__main__':
     main()
