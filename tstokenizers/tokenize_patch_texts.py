@@ -17,7 +17,8 @@ def tokenize_patch_texts(tokenizer_path, dataset_path, output_path, num_proc):
         return {'token_ids': processor.encode(example['patch_texts'], example.get('event_positions', ()))}
 
     dataset = load_from_disk(dataset_path)
-    dataset.map(process, remove_columns='patch_texts', num_proc=num_proc).save_to_disk(output_path)
+    columns = ['patch_texts', 'event_positions'] if 'event_positions' in dataset.column_names else ['patch_texts']
+    dataset.map(process, remove_columns=columns, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
     parser = argparse.ArgumentParser()
