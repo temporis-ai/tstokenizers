@@ -1,6 +1,6 @@
 '''
 python -m tstokenizers.build_patch_texts \
-  --input-path=path \
+  --dataset-path=path \
   --output-path=path \
   --num-patches=number \
   --patch-len=number \
@@ -11,9 +11,9 @@ python -m tstokenizers.build_patch_texts \
 from datasets import load_from_disk
 import argparse
 
-def build_patch_texts(input_path, output_path, num_patches, patch_len, patch_spacing, num_proc):
+def build_patch_texts(dataset_path, output_path, num_patches, patch_len, patch_spacing, num_proc):
     count, step = num_patches, patch_len * patch_spacing
-    dataset = load_from_disk(input_path)
+    dataset = load_from_disk(dataset_path)
     def process(example, index):
         example['patch_texts'] = dataset[index:index + count * step:step]['patch_text']
         return example
@@ -24,7 +24,7 @@ def build_patch_texts(input_path, output_path, num_patches, patch_len, patch_spa
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        '--input-path',
+        '--dataset-path',
         type=str,
     )
     parser.add_argument(
@@ -51,7 +51,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    build_patch_texts(args.input_path, args.output_path, args.num_patches, args.patch_len, args.patch_spacing, args.num_proc)
+    build_patch_texts(args.dataset_path, args.output_path, args.num_patches, args.patch_len, args.patch_spacing, args.num_proc)
 
 if __name__ == '__main__':
     main()
