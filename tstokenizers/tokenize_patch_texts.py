@@ -14,7 +14,7 @@ import argparse
 def tokenize_patch_texts(tokenizer_path, dataset_path, output_path, num_proc):
     processor = Processor(AutoTokenizer.from_pretrained(tokenizer_path))
     def process(example):
-        return {'token_ids': processor.encode(example['patch_texts'])}
+        return {'token_ids': processor.encode(example['patch_texts'], example.get('event_positions', ()))}
 
     dataset = load_from_disk(dataset_path)
     dataset.map(process, remove_columns='patch_texts', num_proc=num_proc).save_to_disk(output_path)
