@@ -31,7 +31,7 @@ text = serializer.encode(df)
 df_decoded = serializer.decode(text)
 ```
 
-Cut the text into patch texts, one per patch:
+Cut the text into patch texts:
 
 ```python
 patch_text_len = serializer.patch_text_len()
