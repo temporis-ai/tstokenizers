@@ -31,20 +31,17 @@ text = serializer.encode(df)
 df_decoded = serializer.decode(text)
 ```
 
-Cut the text into patch texts and save them as a dataset:
+Cut the text into patch texts, one per patch:
 
 ```python
-from datasets import Dataset
-
 patch_text_len = serializer.patch_text_len()
 patch_texts = [text[i:i + patch_text_len] for i in range(0, len(text), patch_text_len)]
-Dataset.from_dict({'patch_text': patch_texts}).save_to_disk('patches')
 ```
 
-Train a BPE tokenizer on the dataset:
+Train a BPE tokenizer on a Hugging Face dataset with a `patch_text` column, where each entry is the text of one patch:
 
 ```bash
-tstokenizers train-tokenizer --dataset-path=patches --output-path=tokenizer --vocab-size=1024
+tstokenizers train-tokenizer --dataset-path=path --output-path=path --vocab-size=1024
 ```
 
 Encode the patch texts into token ids:
@@ -53,7 +50,7 @@ Encode the patch texts into token ids:
 from transformers import AutoTokenizer
 from tstokenizers import Processor
 
-processor = Processor(AutoTokenizer.from_pretrained('tokenizer'))
+processor = Processor(AutoTokenizer.from_pretrained(path))
 token_ids = processor.encode(patch_texts)
 ```
 
