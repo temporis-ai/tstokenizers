@@ -44,7 +44,7 @@ Encode the patch texts into token ids with a trained tokenizer:
 from transformers import AutoTokenizer
 from tstokenizers import Processor
 
-processor = Processor(AutoTokenizer.from_pretrained(path))
+processor = Processor(AutoTokenizer.from_pretrained(tokenizer_path))
 token_ids = processor.encode(patch_texts)
 ```
 
