@@ -12,8 +12,13 @@ pip install tstokenizers
 
 ## Usage
 
-Serialize a DataFrame into text. Its row count must be a multiple of
-`patch_len`.
+The four steps below run top to bottom with nothing but the package installed.
+
+Serialize a DataFrame into text. Every `patch_len` rows form one patch, and
+each patch becomes a piece of text of the same length, so the row count must
+be a multiple of `patch_len`. The quantiles put each column on a common scale,
+and `quantization_scale` sets how finely values are rounded: higher keeps more
+detail. `decode` turns the text back into a DataFrame close to the original.
 
 ```python
 from tstokenizers import Serializer
@@ -29,23 +34,35 @@ quantiles = df.quantile([0.01, 0.99])
 serializer = Serializer(quantiles, patch_len=8, quantization_scale=100)
 text = serializer.encode(df)
 df_decoded = serializer.decode(text)
-patch_text_len = serializer.patch_text_len()
 ```
 
-Train a BPE tokenizer on a Hugging Face dataset with a `patch_text` column, where each entry is the text of one patch:
+Cut the text into patch texts, one per patch, and save them as a dataset with
+a `patch_text` column. This is what the tokenizer is trained on.
+
+```python
+from datasets import Dataset
+
+patch_text_len = serializer.patch_text_len()
+patch_texts = [text[i:i + patch_text_len] for i in range(0, len(text), patch_text_len)]
+Dataset.from_dict({'patch_text': patch_texts}).save_to_disk('patches')
+```
+
+Train a BPE tokenizer on that dataset. It learns which pieces of patch text
+come up often and gives each one a token. `--vocab-size` is the largest the
+vocabulary may grow; this tiny example stops well short of it.
 
 ```bash
-tstokenizers train-tokenizer --dataset-path=path --output-path=path --vocab-size=1024
+tstokenizers train-tokenizer --dataset-path=patches --output-path=tokenizer --vocab-size=1024
 ```
 
-Cut the text into patch texts and encode them into token ids:
+Encode the patch texts into token ids. The result is one list of numbers for a
+model to read: a start token, then the tokens of each patch in order.
 
 ```python
 from transformers import AutoTokenizer
 from tstokenizers import Processor
 
-patch_texts = [text[i:i + patch_text_len] for i in range(0, len(text), patch_text_len)]
-processor = Processor(AutoTokenizer.from_pretrained(path))
+processor = Processor(AutoTokenizer.from_pretrained('tokenizer'))
 token_ids = processor.encode(patch_texts)
 ```
 
