@@ -1,8 +1,8 @@
 # tstokenizers
 
 Time series tokenizer for autoregressive modeling. Converts multivariate time
-series into text, then trains a BPE tokenizer on it. Based on the FAST method
-by Physical Intelligence.
+series into text, then into tokens. Based on the FAST method by Physical
+Intelligence.
 
 ## Installation
 
@@ -29,29 +29,28 @@ quantiles = df.quantile([0.01, 0.99])
 serializer = Serializer(quantiles, patch_len=8, quantization_scale=100)
 text = serializer.encode(df)
 df_decoded = serializer.decode(text)
+```
+
+Cut the text into patch texts.
+
+```python
 patch_text_len = serializer.patch_text_len()
+patch_texts = [text[i:i + patch_text_len] for i in range(0, len(text), patch_text_len)]
 ```
 
-Train a BPE tokenizer on a Hugging Face dataset with a `patch_text` column, where each entry is the text of one patch:
-
-```bash
-tstokenizers train-tokenizer --dataset-path=path --output-path=path --vocab-size=1024
-```
-
-Cut the text into patch texts and encode them into token ids:
+Encode the patch texts into token ids with a trained tokenizer.
 
 ```python
 from transformers import AutoTokenizer
 from tstokenizers import Processor
 
-patch_texts = [text[i:i + patch_text_len] for i in range(0, len(text), patch_text_len)]
-processor = Processor(AutoTokenizer.from_pretrained(path))
+processor = Processor(AutoTokenizer.from_pretrained(tokenizer_path))
 token_ids = processor.encode(patch_texts)
 ```
 
 ## Citation
 
-This package applies the FAST approach to time series:
+This package applies the FAST approach to time series.
 
 Pertsch et al., "FAST: Efficient Action Tokenization for Vision-Language-Action Models", 2025.
 https://arxiv.org/abs/2501.09747
