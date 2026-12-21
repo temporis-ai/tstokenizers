@@ -31,14 +31,14 @@ text = serializer.encode(df)
 df_decoded = serializer.decode(text)
 ```
 
-Cut the text into patch texts:
+Cut the text into patch texts.
 
 ```python
 patch_text_len = serializer.patch_text_len()
 patch_texts = [text[i:i + patch_text_len] for i in range(0, len(text), patch_text_len)]
 ```
 
-Encode the patch texts into token ids with a trained tokenizer:
+Encode the patch texts into token ids with a trained tokenizer.
 
 ```python
 from transformers import AutoTokenizer
@@ -50,7 +50,7 @@ token_ids = processor.encode(patch_texts)
 
 ## Citation
 
-This package applies the FAST approach to time series:
+This package applies the FAST approach to time series.
 
 Pertsch et al., "FAST: Efficient Action Tokenization for Vision-Language-Action Models", 2025.
 https://arxiv.org/abs/2501.09747
