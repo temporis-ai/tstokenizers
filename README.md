@@ -1,8 +1,8 @@
 # tstokenizers
 
 Time series tokenizer for autoregressive modeling. Converts multivariate time
-series into text, then trains a BPE tokenizer on it. Based on the FAST method
-by Physical Intelligence.
+series into text, then into tokens. Based on the FAST method by Physical
+Intelligence.
 
 ## Installation
 
