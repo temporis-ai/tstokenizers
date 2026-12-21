@@ -38,13 +38,7 @@ patch_text_len = serializer.patch_text_len()
 patch_texts = [text[i:i + patch_text_len] for i in range(0, len(text), patch_text_len)]
 ```
 
-Train a BPE tokenizer on a Hugging Face dataset with a `patch_text` column, where each entry is the text of one patch:
-
-```bash
-tstokenizers train-tokenizer --dataset-path=path --output-path=path --vocab-size=1024
-```
-
-Encode the patch texts into token ids:
+Encode the patch texts into token ids with a trained tokenizer:
 
 ```python
 from transformers import AutoTokenizer
