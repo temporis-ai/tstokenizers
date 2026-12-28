@@ -2,7 +2,7 @@
 python -m tstokenizers.train_tokenizer \
   --dataset-path=path \
   --output-path=path \
-  --vocab-size=size \
+  --vocab-size=number \
   --add-evt-token
 '''
 

@@ -3,5 +3,4 @@
 
 # Python
 __pycache__/
-dist/
 venv/

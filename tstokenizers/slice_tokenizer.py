@@ -2,7 +2,7 @@
 python -m tstokenizers.slice_tokenizer \
   --tokenizer-path=path \
   --output-path=path \
-  --new-vocab-size=size
+  --new-vocab-size=number
 '''
 
 from tokenizers import models
