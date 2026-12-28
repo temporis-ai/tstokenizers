@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 
-def check_csv(path):
+def check_finite(path):
     with path.open(encoding='utf-8-sig', newline='') as stream:
         reader = csv.reader(stream, strict=True)
         header = next(reader, [])
@@ -37,12 +37,12 @@ def check_csv(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('path', type=Path)
+    parser.add_argument('--csv-path', type=Path, required=True)
     args = parser.parse_args()
     try:
-        count = check_csv(args.path)
+        count = check_finite(args.csv_path)
     except (OSError, ValueError, csv.Error) as exc:
-        parser.exit(1, f'{args.path}: {exc}\n')
+        parser.exit(1, f'{args.csv_path}: {exc}\n')
     print(f'Checked {count} rows. All values are finite.')
 
 
