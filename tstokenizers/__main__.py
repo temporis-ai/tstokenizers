@@ -11,7 +11,7 @@ def parse_args(argv):
     subparsers = parser.add_subparsers()
     subparsers.add_parser('compute-log-diff').set_defaults(module='tstokenizers.compute_log_diff')
     subparsers.add_parser('compute-quantiles').set_defaults(module='tstokenizers.compute_quantiles')
-    subparsers.add_parser('check-params').set_defaults(module='tstokenizers.check_params')
+    subparsers.add_parser('check-params', help='experimental').set_defaults(module='tstokenizers.check_params')
     subparsers.add_parser('serialize-patches').set_defaults(module='tstokenizers.serialize_patches')
     subparsers.add_parser('build-patch-texts').set_defaults(module='tstokenizers.build_patch_texts')
     subparsers.add_parser('train-tokenizer').set_defaults(module='tstokenizers.train_tokenizer')
