@@ -6,13 +6,16 @@ python -m tstokenizers.fill_and_drop \
   --fill-limit=number
 '''
 
-from .transforms import fill_small_gaps
 import argparse
+import numpy as np
 import pandas as pd
 
 def fill_and_drop(csv_path, output_path, base_interval, fill_limit):
     df = pd.read_csv(csv_path, index_col='timestamp', float_precision='round_trip')
-    df = fill_small_gaps(df, base_interval, fill_limit)
+    indices = np.flatnonzero(df.index.diff() > fill_limit)
+    firsts, lasts = df.index[np.r_[0, indices]], df.index[np.r_[indices, len(df)] - 1]
+    ranges = [pd.RangeIndex(first, last + 1, base_interval) for first, last in zip(firsts, lasts)]
+    df = df.reindex(ranges[0].append(ranges[1:])).ffill().dropna()
     df.to_csv(output_path, index_label='timestamp')
 
 def parse_args():

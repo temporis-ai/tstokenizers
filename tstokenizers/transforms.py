@@ -1,15 +1,6 @@
 from .codebook import CODE_LEN, CODE_TO_VALUE, VALUE_TO_CODE
 from scipy.fft import dct, idct
 import numpy as np
-import pandas as pd
-
-def fill_small_gaps(df, base_interval, fill_limit):
-    if df.empty:
-        return df
-    indices = np.flatnonzero(df.index.diff() > fill_limit)
-    firsts, lasts = df.index[np.r_[0, indices]], df.index[np.r_[indices, len(df)] - 1]
-    ranges = [pd.RangeIndex(first, last + 1, base_interval) for first, last in zip(firsts, lasts)]
-    return df.reindex(ranges[0].append(ranges[1:])).ffill().dropna()
 
 def clip(df, quantiles):
     bounds = quantiles.reindex([0, 1])
