@@ -9,7 +9,7 @@ import sys
 def parse_args(argv):
     parser = argparse.ArgumentParser()
     subparsers = parser.add_subparsers()
-    subparsers.add_parser('fill-and-drop').set_defaults(module='tstokenizers.fill_and_drop')
+    subparsers.add_parser('fill-gaps').set_defaults(module='tstokenizers.fill_gaps')
     subparsers.add_parser('compute-log-diff').set_defaults(module='tstokenizers.compute_log_diff')
     subparsers.add_parser('compute-quantiles').set_defaults(module='tstokenizers.compute_quantiles')
     subparsers.add_parser('check-finite', help='experimental').set_defaults(module='tstokenizers.check_finite')
