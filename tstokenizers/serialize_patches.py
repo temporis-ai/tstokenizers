@@ -36,34 +36,47 @@ def serialize_patches(csv_path, quantiles_path, output_path, patch_len, patch_sp
     Dataset.from_generator(generator).map(process, with_indices=True, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(prog='tstokenizers serialize-patches')
     parser.add_argument(
         '--csv-path',
         type=str,
+        required=True,
+        help='Input CSV with a timestamp column',
     )
     parser.add_argument(
         '--quantiles-path',
         type=str,
+        required=True,
+        help='CSV of column quantiles from compute-quantiles',
     )
     parser.add_argument(
         '--output-path',
         type=str,
+        required=True,
+        help='Output directory for the patch dataset',
     )
     parser.add_argument(
         '--patch-len',
         type=int,
+        required=True,
+        help='Number of observations in each patch',
     )
     parser.add_argument(
         '--patch-spacing',
         type=int,
+        required=True,
+        help='Number of rows between observations in a patch',
     )
     parser.add_argument(
         '--quantization-scale',
         type=float,
+        required=True,
+        help='Scale applied to the transform coefficients before rounding',
     )
     parser.add_argument(
         '--num-proc',
         type=int,
+        help='Number of worker processes for dataset mapping',
     )
     return parser.parse_args()
 

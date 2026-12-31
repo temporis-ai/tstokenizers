@@ -21,22 +21,29 @@ def build_token_ids(dataset_path, tokenizer_path, output_path, num_proc):
     dataset.map(process, num_proc=num_proc).save_to_disk(output_path)
 
 def parse_args():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(prog='tstokenizers build-token-ids')
     parser.add_argument(
         '--dataset-path',
         type=str,
+        required=True,
+        help='Input dataset of grouped patch texts',
     )
     parser.add_argument(
         '--tokenizer-path',
         type=str,
+        required=True,
+        help='Trained tokenizer directory or model ID',
     )
     parser.add_argument(
         '--output-path',
         type=str,
+        required=True,
+        help='Output directory for the encoded dataset',
     )
     parser.add_argument(
         '--num-proc',
         type=int,
+        help='Number of worker processes for dataset mapping',
     )
     return parser.parse_args()
 

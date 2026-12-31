@@ -42,18 +42,24 @@ def check_params(quantiles_path, patch_len, quantization_scale):
         sys.exit(1)
 
 def parse_args():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(prog='tstokenizers check-params')
     parser.add_argument(
         '--quantiles-path',
         type=str,
+        required=True,
+        help='CSV of column quantiles from compute-quantiles',
     )
     parser.add_argument(
         '--patch-len',
         type=int,
+        required=True,
+        help='Number of observations in each patch',
     )
     parser.add_argument(
         '--quantization-scale',
         type=float,
+        required=True,
+        help='Scale applied to the transform coefficients before rounding',
     )
     return parser.parse_args()
 

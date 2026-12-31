@@ -21,18 +21,23 @@ def eval_tokenizer(tokenizer_path, dataset_path, num_proc):
     return sum(dataset['num_tokens']) / sum(dataset['num_chars'])
 
 def parse_args():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(prog='tstokenizers eval-tokenizer')
     parser.add_argument(
         '--tokenizer-path',
         type=str,
+        required=True,
+        help='Trained tokenizer directory or model ID',
     )
     parser.add_argument(
         '--dataset-path',
         type=str,
+        required=True,
+        help='Input dataset of patch texts',
     )
     parser.add_argument(
         '--num-proc',
         type=int,
+        help='Number of worker processes for dataset mapping',
     )
     return parser.parse_args()
 

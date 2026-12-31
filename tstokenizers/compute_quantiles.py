@@ -13,14 +13,18 @@ def compute_quantiles(csv_path, output_path):
     quantiles.to_csv(output_path, index_label='quantile')
 
 def parse_args():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(prog='tstokenizers compute-quantiles')
     parser.add_argument(
         '--csv-path',
         type=str,
+        required=True,
+        help='Input CSV with a timestamp column',
     )
     parser.add_argument(
         '--output-path',
         type=str,
+        required=True,
+        help='Output CSV of column quantiles',
     )
     return parser.parse_args()
 

@@ -7,18 +7,23 @@ import argparse
 import sys
 
 def parse_args(argv):
-    parser = argparse.ArgumentParser()
-    subparsers = parser.add_subparsers()
-    subparsers.add_parser('compute-log-diff').set_defaults(module='tstokenizers.compute_log_diff')
-    subparsers.add_parser('compute-quantiles').set_defaults(module='tstokenizers.compute_quantiles')
-    subparsers.add_parser('check-finite', help='experimental').set_defaults(module='tstokenizers.check_finite')
-    subparsers.add_parser('check-params', help='experimental').set_defaults(module='tstokenizers.check_params')
-    subparsers.add_parser('serialize-patches').set_defaults(module='tstokenizers.serialize_patches')
-    subparsers.add_parser('build-patch-texts').set_defaults(module='tstokenizers.build_patch_texts')
-    subparsers.add_parser('train-tokenizer').set_defaults(module='tstokenizers.train_tokenizer')
-    subparsers.add_parser('slice-tokenizer').set_defaults(module='tstokenizers.slice_tokenizer')
-    subparsers.add_parser('eval-tokenizer').set_defaults(module='tstokenizers.eval_tokenizer')
-    subparsers.add_parser('build-token-ids').set_defaults(module='tstokenizers.build_token_ids')
+    parser = argparse.ArgumentParser(prog='tstokenizers')
+    subparsers = parser.add_subparsers(required=True, metavar='command')
+    commands = {
+        'compute-log-diff': 'Compute log differences between spaced observations',
+        'compute-quantiles': 'Compute column quantiles from a time series CSV',
+        'check-finite': 'Check a time series CSV for missing or nonfinite values (experimental)',
+        'check-params': 'Check patch and quantization settings against column quantiles (experimental)',
+        'serialize-patches': 'Convert a time series CSV into a dataset of patch texts',
+        'build-patch-texts': 'Group consecutive patches into examples',
+        'train-tokenizer': 'Train a BPE tokenizer on patch texts',
+        'slice-tokenizer': 'Reduce the vocabulary of a trained tokenizer',
+        'eval-tokenizer': 'Measure the number of tokens per character in patch texts',
+        'build-token-ids': 'Encode groups of patch texts into token IDs',
+    }
+    for command, help_text in commands.items():
+        module = command.replace('-', '_')
+        subparsers.add_parser(command, help=help_text).set_defaults(module=f'tstokenizers.{module}')
     return parser.parse_args(argv[1:])
 
 def main():

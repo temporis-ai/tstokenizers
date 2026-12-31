@@ -23,18 +23,24 @@ def slice_tokenizer(tokenizer_path, output_path, new_vocab_size):
     AutoTokenizer.from_pretrained(output_path).save_pretrained(output_path)
 
 def parse_args():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(prog='tstokenizers slice-tokenizer')
     parser.add_argument(
         '--tokenizer-path',
         type=str,
+        required=True,
+        help='Trained tokenizer directory or model ID',
     )
     parser.add_argument(
         '--output-path',
         type=str,
+        required=True,
+        help='Output directory for the smaller tokenizer',
     )
     parser.add_argument(
         '--new-vocab-size',
         type=int,
+        required=True,
+        help='Number of vocabulary entries to retain',
     )
     return parser.parse_args()
 

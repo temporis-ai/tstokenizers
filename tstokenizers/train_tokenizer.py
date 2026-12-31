@@ -35,22 +35,29 @@ def train_tokenizer(dataset_path, output_path, vocab_size, add_evt_token=False):
     tokenizer.save_pretrained(output_path)
 
 def parse_args():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(prog='tstokenizers train-tokenizer')
     parser.add_argument(
         '--dataset-path',
         type=str,
+        required=True,
+        help='Input dataset of patch texts',
     )
     parser.add_argument(
         '--output-path',
         type=str,
+        required=True,
+        help='Output directory for the trained tokenizer',
     )
     parser.add_argument(
         '--vocab-size',
         type=int,
+        required=True,
+        help='Target vocabulary size for BPE training',
     )
     parser.add_argument(
         '--add-evt-token',
         action='store_true',
+        help='Add the «EVT» special token',
     )
     return parser.parse_args()
 

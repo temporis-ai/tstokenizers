@@ -36,8 +36,13 @@ def check_finite(path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--csv-path', type=Path, required=True)
+    parser = argparse.ArgumentParser(prog='tstokenizers check-finite', description=__doc__)
+    parser.add_argument(
+        '--csv-path',
+        type=Path,
+        required=True,
+        help='Input CSV with a timestamp column',
+    )
     args = parser.parse_args()
     try:
         count = check_finite(args.csv_path)

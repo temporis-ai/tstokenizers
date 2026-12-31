@@ -15,18 +15,24 @@ def compute_log_diff(csv_path, output_path, patch_spacing):
     df.to_csv(output_path)
 
 def parse_args():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(prog='tstokenizers compute-log-diff')
     parser.add_argument(
         '--csv-path',
         type=str,
+        required=True,
+        help='Input CSV with a timestamp column',
     )
     parser.add_argument(
         '--output-path',
         type=str,
+        required=True,
+        help='Output CSV of log differences',
     )
     parser.add_argument(
         '--patch-spacing',
         type=int,
+        required=True,
+        help='Number of rows between the observations being compared',
     )
     return parser.parse_args()
 
